@@ -1,0 +1,18 @@
+ {%- comment -%}
+  1. Read the custom SEO JSON schema saved by our Admin Action Extension
+{%- endcomment -%}
+{% assign saved_schema = product.metafields.seo_engine.json_ld.value %}
+
+{% if saved_schema != blank %}
+  <script type="application/ld+json">
+    {{ saved_schema }}
+  </script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Automated SEO Schema",
+  "target": "head",
+  "settings": []
+}
+{% endschema %}
